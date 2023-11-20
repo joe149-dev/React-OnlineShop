@@ -4,7 +4,7 @@ const HomePage = () => {
   return (
     <div className="HomePage">
       <Layout>
-        <p>Hello World!</p>
+        <p>Home Page!</p>
       </Layout>
     </div>
   );
