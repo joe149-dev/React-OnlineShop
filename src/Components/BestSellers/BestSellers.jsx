@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./BestSellers.css";
 import axios from "axios";
-import Svgs from "../../SVGs/Svgs";
+import LoadingSvg from "../../svg/LoadingSvg";
 import ProductCard from "../ProductCard/ProductCard";
 
 const BestSellers = () => {
@@ -27,20 +27,18 @@ const BestSellers = () => {
   }, [url]);
 
   let content = null;
-  let newList = null;
 
   if (getData.error) {
     content = <p>There Was an error please try again later</p>;
   }
 
   if (getData.loading) {
-    content = <Svgs></Svgs>;
+    content = <LoadingSvg></LoadingSvg>;
   }
 
   if (getData.data) {
     let threeBestPproducts = [];
     threeBestPproducts.push(products[6]);
-    threeBestPproducts.push(products[8]);
     threeBestPproducts.push(products[12]);
 
     content = threeBestPproducts.map((product) => (
